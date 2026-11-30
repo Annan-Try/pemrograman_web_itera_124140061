@@ -1,0 +1,33 @@
+Seeding selesai: 3 mahasiswa dan 3 matakuliah ditambahkan.
+=== PENGUJIAN API MELALUI CURL.EXE ===
+Database: SQLite sementara (migrasi Alembic aktual)
+
+PS> curl.exe -X GET http://127.0.0.1:52630/api/matakuliah
+HTTP_STATUS: 200 [PASS; expected 200] | Response: JSON array (3 records)
+PS> curl.exe -X GET http://127.0.0.1:52630/api/matakuliah/1
+HTTP_STATUS: 200 [PASS; expected 200] | Response: {"id":1,"kode_mk":"IF2110","nama_mk":"Pemrograman
+Web","sks":3,"semester":4}
+PS> curl.exe -X POST http://127.0.0.1:52630/api/matakuliah [JSON payload]
+HTTP_STATUS: 201 [PASS; expected 201] | Response: {"id":4,"kode_mk":"IF9999","nama_mk":"Matakuliah Pengujian
+API","sks":3,"semester":6}
+PS> curl.exe -X GET http://127.0.0.1:52630/api/matakuliah/4
+HTTP_STATUS: 200 [PASS; expected 200] | Response: {"id":4,"kode_mk":"IF9999","nama_mk":"Matakuliah Pengujian
+API","sks":3,"semester":6}
+PS> curl.exe -X PUT http://127.0.0.1:52630/api/matakuliah/4 [JSON payload]
+HTTP_STATUS: 200 [PASS; expected 200] | Response: {"id":4,"kode_mk":"IF9999","nama_mk":"Matakuliah Pengujian
+API Diperbarui","sks":3,"semester":6}
+PS> curl.exe -X DELETE http://127.0.0.1:52630/api/matakuliah/4
+HTTP_STATUS: 200 [PASS; expected 200] | Response: {"message":"Matakuliah berhasil dihapus."}
+PS> curl.exe -X GET http://127.0.0.1:52630/api/matakuliah/4
+HTTP_STATUS: 404 [PASS; expected 404] | Response: {"error":"Matakuliah tidak ditemukan."}
+PS> curl.exe -X POST http://127.0.0.1:52630/api/matakuliah [JSON payload]
+HTTP_STATUS: 400 [PASS; expected 400] | Response: {"error":"Field wajib belum diisi: kode_mk, nama_mk, sks,
+semester."}
+PS> curl.exe -X POST http://127.0.0.1:52630/api/matakuliah [JSON payload]
+HTTP_STATUS: 400 [PASS; expected 400] | Response: {"error":"Field sks harus lebih besar dari nol."}
+PS> curl.exe -X POST http://127.0.0.1:52630/api/matakuliah [JSON payload]
+HTTP_STATUS: 409 [PASS; expected 409] | Response: {"error":"kode_mk sudah terdaftar."}
+MATAKULIAH: 10/10 checks passed.
+
+ALL CHECKS PASSED: 10/10
+Catatan: pengujian ini tidak menggunakan PostgreSQL.

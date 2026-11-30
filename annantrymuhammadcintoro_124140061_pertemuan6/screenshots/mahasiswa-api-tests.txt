@@ -1,0 +1,32 @@
+Seeding selesai: 3 mahasiswa dan 3 matakuliah ditambahkan.
+=== PENGUJIAN API MELALUI CURL.EXE ===
+Database: SQLite sementara (migrasi Alembic aktual)
+
+PS> curl.exe -X GET http://127.0.0.1:52619/api/mahasiswa
+HTTP_STATUS: 200 [PASS; expected 200] | Response: JSON array (3 records)
+PS> curl.exe -X GET http://127.0.0.1:52619/api/mahasiswa/1
+HTTP_STATUS: 200 [PASS; expected 200] | Response: {"id":1,"nama":"Annan Try Muhammad
+Cintoro","nim":"124140061","jurusan":"Teknik Informatika","angkatan":2024}
+PS> curl.exe -X POST http://127.0.0.1:52619/api/mahasiswa [JSON payload]
+HTTP_STATUS: 201 [PASS; expected 201] | Response: {"id":4,"nama":"Praktikan
+Pengujian","nim":"999140061","jurusan":"Teknik Informatika","angkatan":2024}
+PS> curl.exe -X GET http://127.0.0.1:52619/api/mahasiswa/4
+HTTP_STATUS: 200 [PASS; expected 200] | Response: {"id":4,"nama":"Praktikan
+Pengujian","nim":"999140061","jurusan":"Teknik Informatika","angkatan":2024}
+PS> curl.exe -X PUT http://127.0.0.1:52619/api/mahasiswa/4 [JSON payload]
+HTTP_STATUS: 200 [PASS; expected 200] | Response: {"id":4,"nama":"Praktikan Pengujian
+Diperbarui","nim":"999140061","jurusan":"Teknik Informatika","angkatan":2024}
+PS> curl.exe -X DELETE http://127.0.0.1:52619/api/mahasiswa/4
+HTTP_STATUS: 200 [PASS; expected 200] | Response: {"message":"Mahasiswa berhasil dihapus."}
+PS> curl.exe -X GET http://127.0.0.1:52619/api/mahasiswa/4
+HTTP_STATUS: 404 [PASS; expected 404] | Response: {"error":"Mahasiswa tidak ditemukan."}
+PS> curl.exe -X POST http://127.0.0.1:52619/api/mahasiswa [JSON payload]
+HTTP_STATUS: 400 [PASS; expected 400] | Response: {"error":"Field wajib belum diisi: nim, jurusan, angkatan."}
+PS> curl.exe -X POST http://127.0.0.1:52619/api/mahasiswa [JSON payload]
+HTTP_STATUS: 400 [PASS; expected 400] | Response: {"error":"Field angkatan harus lebih besar dari nol."}
+PS> curl.exe -X POST http://127.0.0.1:52619/api/mahasiswa [JSON payload]
+HTTP_STATUS: 409 [PASS; expected 409] | Response: {"error":"NIM sudah terdaftar."}
+MAHASISWA: 10/10 checks passed.
+
+ALL CHECKS PASSED: 10/10
+Catatan: pengujian ini tidak menggunakan PostgreSQL.

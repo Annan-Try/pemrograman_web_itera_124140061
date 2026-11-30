@@ -1,0 +1,22 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache and package output
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.sqlite
+*.sqlite3
+
+# Environment variables and secrets
+.env
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
